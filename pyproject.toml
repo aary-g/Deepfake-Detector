@@ -1,0 +1,10 @@
+[project]
+name = "deepfake-detector"
+version = "0.1.0"
+description = "Detect deepfake videos using face-level CNN classification."
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+# Core
+numpy>=1.26
+opencv-python>=4.9
+pyyaml>=6.0
+tqdm>=4.66
+
+# Deep learning (used from Day 2 onward)
+torch>=2.2
+torchvision>=0.17
+timm>=0.9
+facenet-pytorch>=2.5
+
+# Evaluation
+scikit-learn>=1.4
+
+# Dev
+pytest>=8.0

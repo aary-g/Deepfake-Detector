@@ -1,0 +1,23 @@
+# Default configuration for the deepfake detector
+
+data:
+  raw_dir: data/raw          # input videos: data/raw/{real,fake}/*.mp4
+  processed_dir: data/processed
+  frames_per_video: 32       # frames sampled uniformly from each video
+  image_size: 224
+
+model:
+  backbone: efficientnet_b0
+  pretrained: true
+  num_classes: 1             # binary: sigmoid output = P(fake)
+
+train:
+  batch_size: 32
+  epochs: 10
+  lr: 0.0003
+  weight_decay: 0.0001
+  seed: 42
+  num_workers: 4
+
+paths:
+  checkpoint_dir: models
