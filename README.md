@@ -23,7 +23,10 @@ deepfake/
 ├── scripts/            # command-line entry points
 ├── src/deepfake_detector/
 │   ├── config.py
-│   └── data/video_utils.py
+│   └── data/
+│       ├── video_utils.py      # frame sampling
+│       ├── face_detector.py    # MTCNN / Haar face detection + cropping
+│       └── preprocess.py       # videos -> face-crop dataset
 └── tests/
 ```
 
@@ -42,6 +45,17 @@ Extract frames from a video:
 ```bash
 python scripts/extract_frames.py --video path/to/video.mp4 --out data/processed/video1 --num-frames 16
 ```
+
+Build the face-crop dataset from `data/raw/real/` and `data/raw/fake/`:
+
+```bash
+python scripts/preprocess.py                    # MTCNN detector (needs torch + facenet-pytorch)
+python scripts/preprocess.py --detector haar    # OpenCV Haar cascade, no torch required
+```
+
+This writes crops to `data/processed/faces/<real|fake>/<video>/NNNN.jpg` and an index at
+`data/processed/metadata.csv` (`video_id, label, path`; label 0 = real, 1 = fake).
+Videos that already have crops are skipped, so an interrupted run can be resumed; use `--overwrite` to redo them.
 
 Run tests:
 
