@@ -6,6 +6,11 @@ data:
   frames_per_video: 32       # frames sampled uniformly from each video
   image_size: 224
 
+face:
+  detector: mtcnn            # mtcnn (accurate, needs torch) | haar (fast, OpenCV only)
+  margin: 0.3                # enlarge the face box by 30% to keep some context
+  min_confidence: 0.9        # MTCNN detection threshold
+
 model:
   backbone: efficientnet_b0
   pretrained: true
