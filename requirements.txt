@@ -1,6 +1,6 @@
 # Core
 numpy>=1.26
-opencv-python>=4.9
+opencv-python>=4.9,<5  # 5.x removed the Haar CascadeClassifier
 pyyaml>=6.0
 tqdm>=4.66
 
