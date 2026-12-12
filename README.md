@@ -26,7 +26,10 @@ deepfake/
 │   └── data/
 │       ├── video_utils.py      # frame sampling
 │       ├── face_detector.py    # MTCNN / Haar face detection + cropping
-│       └── preprocess.py       # videos -> face-crop dataset
+│       ├── preprocess.py       # videos -> face-crop dataset
+│       ├── splits.py           # train/val/test split by video
+│       ├── transforms.py       # augmentations
+│       └── dataset.py          # PyTorch dataset + data loaders
 └── tests/
 ```
 
@@ -36,6 +39,12 @@ deepfake/
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+On Windows this installs the CPU build of PyTorch. To train on an NVIDIA GPU, install the CUDA build first:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
 ```
 
 ## Usage
@@ -56,6 +65,19 @@ python scripts/preprocess.py --detector haar    # OpenCV Haar cascade, no torch 
 This writes crops to `data/processed/faces/<real|fake>/<video>/NNNN.jpg` and an index at
 `data/processed/metadata.csv` (`video_id, label, path`; label 0 = real, 1 = fake).
 Videos that already have crops are skipped, so an interrupted run can be resumed; use `--overwrite` to redo them.
+
+Split the processed videos into train, val and test sets (70/15/15 by default):
+
+```bash
+python scripts/make_splits.py
+```
+
+This writes `data/processed/splits.csv`. The split is made per video, so crops of one video never
+end up in two sets, and each set keeps the same real/fake ratio. Each class needs at least 3 videos.
+
+> **Note:** different videos can still share a person or source clip (a fake and the original it was
+> made from, for example). The split does not account for this, so scores may be optimistic on such
+> datasets. Use the dataset's official split when it provides one.
 
 Run tests:
 

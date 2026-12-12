@@ -14,7 +14,7 @@
 
 - [x] Day 1 — Project setup & video I/O
 - [x] Day 2 — Face detection & preprocessing
-- [ ] Day 3 — Dataset & data loading
+- [x] Day 3 — Dataset & data loading
 - [ ] Day 4 — Model & training
 - [ ] Day 5 — Evaluation & inference
 - [ ] Day 6 — Explainability & demo
