@@ -5,6 +5,9 @@ data:
   processed_dir: data/processed
   frames_per_video: 32       # frames sampled uniformly from each video
   image_size: 224
+  val_fraction: 0.15         # share of videos (not crops) held out, per class
+  test_fraction: 0.15
+  balance_classes: true      # draw real and fake crops equally often in training
 
 face:
   detector: mtcnn            # mtcnn (accurate, needs torch) | haar (fast, OpenCV only)
